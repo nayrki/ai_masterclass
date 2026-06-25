@@ -1,0 +1,17 @@
+# Vendored model weights — large binaries, distributed out-of-band (see models/models.md)
+models/*.gguf
+
+# Python environments
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Editor / scratch
+*.swp
+
+# Local chat transcripts
+*.chat

@@ -1,0 +1,25 @@
+# Shared Python environment for the AI Masterclasses (root .venv).
+# Dependencies are added incrementally as each lesson is built.
+# Pin loosely; the course favors offline/open-weight tooling.
+
+# --- Lesson 1.1: LLM Foundations & the On-Prem Model Landscape ---
+tiktoken>=0.7          # tokenizer inspection / token accounting
+tabulate>=0.9          # readable comparison tables in the demo script
+
+# --- Lesson 1.2: Prompt Engineering & Structured Outputs ---
+jsonschema>=4.0        # schema-validate model outputs in the prompt lab notebook
+# Llama-3.2-1B inference via llama.cpp. We pull prebuilt CUDA wheels from the
+# official abetlen index so installs don't require nvcc on student machines.
+# Swap the cu124 suffix to match your CUDA runtime (cu121/cu122/cu123/cu124/cu125)
+# or drop the --extra-index-url entirely to get the CPU-only wheel from PyPI.
+# GGUF weights are vendored in <repo>/models/, not downloaded.
+--extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cu124
+llama-cpp-python>=0.3
+# CUDA runtime libs as pip wheels -- the abetlen llama-cpp wheel is dynamically
+# linked against libcudart.so.12 and libcublas.so.12 but doesn't bundle them.
+# Setup cell preloads these so no system-wide CUDA install is required.
+nvidia-cuda-runtime-cu12
+nvidia-cublas-cu12
+
+# --- Lesson 1.3: RAG over Technical Corpora ---
+rank-bm25>=0.2         # pure-Python BM25 lexical retrieval over the demo corpus
