@@ -12,26 +12,37 @@ context budget, what serving stack, and where the failure modes live.
 - Comfort reading Python; no ML math required.
 - Vague memory of "transformers" and "tokens" is enough — we re-ground both.
 
-## Concept outline
-1. **Tokens, not words** — tokenization, why token counts drive cost/latency/context, how the same
-   text tokenizes differently across models. (Hands-on: inspect tokenization with `tiktoken`.)
-2. **What the model actually is** — next-token prediction, the transformer at arm's length
-   (attention as "what to look at"), why this explains both fluency and hallucination.
-3. **Context windows & memory** — what fits, what gets lost, position effects, the cost curve of
-   long context. Implication for feeding specs/standards.
-4. **The capability/limit map** — what LLMs are reliably good at vs. structurally bad at
-   (arithmetic, fresh facts, calibrated uncertainty); why this motivates RAG, tools, and evals later.
-5. **Open-weight model landscape** — model families and size tiers; how to pick by task vs. hardware;
-   licensing/provenance concerns for defense use.
-6. **Serving tradeoffs (on-prem → cloud)** — `llama.cpp` (single box, GGUF, quantized, CPU/edge),
-   `vLLM` (GPU throughput, batching, OpenAI-compatible API), raw `transformers` (research/flexibility).
-   Latency vs. throughput vs. footprint, and the cloud-scaling path when it comes online.
+## Structure — concept narrative + three hands-on labs
+The lesson interleaves short concept blocks with **three labs**. Each lab states an **Objective**, hands
+the student **template code with `# TODO` sections to complete**, and a **self-check** cell that passes
+when their logic is correct. Everything runs **fully offline** (only `tiktoken`; graceful regex fallback) —
+no model weights, no network. The labs turn the lesson's *judgment* goal into code the student writes and
+defends, rather than a demo they watch print.
 
-## Offline demo plan
-A small, dependency-light script (`token_explorer.py`) that runs **fully offline**: tokenizes
-sample engineering text, reports token counts, and prints a comparison table of model/serving
-tradeoffs. No model download or network required. Scales later to a live local endpoint (vLLM /
-llama.cpp server) when GPU/cloud is available — noted inline.
+**Concept blocks (woven around the labs):**
+- *Tokens, not words* — tokenization drives cost/latency/context; dense MIL-spec text tokenizes worse;
+  the model sees tokens, not letters. → **Lab 1**
+- *What the model actually is* — next-token prediction, transformer/attention at arm's length, why this
+  explains fluency + hallucination + poor calibration; the capability/limit map. (narrative)
+- *Context windows & memory* — shared prompt+output budget, what gets lost ("lost in the middle"), why
+  you can't paste the corpus → the seed of RAG. → **Lab 2**
+- *Open-weight landscape + serving tradeoffs* — size tiers; `llama.cpp` (edge/GGUF/quantized) vs `vLLM`
+  (GPU throughput/batching/OpenAI-compatible API) vs raw `transformers` (research); latency vs throughput
+  vs footprint; provenance/licensing as a defense qualification gate; the cloud-ready stable-endpoint
+  posture. → **Lab 3**
+
+**Labs:**
+1. **The token economy** — *Objective:* answer "does this fit, and what does it cost?" Student completes
+   `report(text)` (chars/token) and `monthly_cost(...)`; stretch shows why the model can't count letters.
+2. **Context budgeting** — *Objective:* "why can't I just paste the whole spec?" Student completes
+   `pages_that_fit(...)` and a greedy `pack_context(chunks, budget)` — the skeleton of retrieval.
+3. **The model & serving decision tool** — *Objective:* "which model, which server, what breaks?" Student
+   completes `recommend(scenario)` → size tier + serving stack + **named top failure mode**, tested against
+   four scenarios (incl. the airgapped 400-page summarizer and the edge/cloud split).
+
+The instructor agent (`notebook_agent.md`) QAs the student's lab code with hints (never solutions), then on
+request runs the interview — critiquing the *approach*, not parroting it.
+
 
 ## Interview questions (instructor administers; do not reveal answers)
 1. You must summarize 400-page MIL-STD documents on an airgapped workstation with one GPU. Walk

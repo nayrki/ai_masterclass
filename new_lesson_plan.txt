@@ -1,0 +1,30 @@
+Series 1: LLM Core
+Lesson 1.0: Introduction / background info
+(not intended to be a full hour)
+This lesson will be primarily reading; Include core introductory overviews of "what is an LLM and what does it do?" "next-token prediction" "limitations and guardrails".
+
+Lesson 1.1: Intro to models: Tokenization, context, model size
+    This lesson will be divided into the following topics.
+    1.1.1 What is a token? 
+        How does text convert into tokens? Include lab similar to the current 1.1 lab 1; 
+        Lab: provide examples of text that tokenizes differently, then provide a scratchpad cell for the student to experiment with their own text
+
+    1.1.2 What is a context window?
+        Explain the concept of context with system prompt, reference context, chat history (if applicable), thinking, etc. Explain how this maps directly to token budgets and memory usage. Discuss what is handled by the framework vs what the user controls.
+        Lab: Provide a simple query objective with a very limited context window. Allow the user to adjust the system prompt and the user query, with a fixed reference context. Provide the tokenizer counts. Show how this affects the output token limit.
+
+    1.1.3 Model selection
+        Explain tradeoffs between context window size and model size in the context of fitting on a specific GPU.
+        Lab: Provide two example problems, one that would benefit from a small model (well defined objective, parsing information into a JSON format or similar) vs one that would benefit from a larger model (open ended question that requires some domain knowledge / data combination).
+        For this lab we could utilize two models; eg, Llama3-3B or Llama3-1B for the small model (load on CPU?) vs Gemma4-12B-QAT for thinking; prompt the user to attempt each activity with each model.
+
+    1.1.4 Interview questions
+        Ask up to 3 "whiteboard-style" technical interview questions; encode this into notebook_agent.md
+
+
+    
+
+
+
+
+

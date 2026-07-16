@@ -1,0 +1,17 @@
+# Lesson V2 1.1 — Tokenization, Context & Model Size
+#
+# Dependencies live in the shared root requirements.txt (root .venv). This file
+# only records what THIS lesson relies on, so the environment can be reproduced.
+#
+#   tiktoken>=0.7          # instant token accounting in lab 1.1.1
+#   llama-cpp-python>=0.3  # local GGUF inference (Llama 3.2 1B + Gemma 4 12B)
+#   nvidia-cuda-runtime-cu12, nvidia-cublas-cu12   # CUDA libs for the prebuilt wheel
+#
+# IMPORTANT: the large model is Gemma 4 (GGUF arch "gemma4"). It requires a current
+# llama-cpp-python / llama.cpp build that knows the gemma4 architecture. Verified working on
+# llama-cpp-python 0.3.23. If Gemma fails to load with an "unknown architecture" error,
+# upgrade:  pip install -U llama-cpp-python  (matching your CUDA wheel index).
+#
+# Models (vendored / symlinked under <repo>/models/, see models/models.md):
+#   llama-3.2-1b-instruct-q4_k_m.gguf   (small)
+#   gemma-4-12b-it-qat-q4_0.gguf        (large; symlink)
